@@ -51,15 +51,15 @@ In `metadata.tex` lässt eine leere Angabe `{}` die Zeile im Impressum weg. Ein 
 
 ## Entwurfsmodus
 
-`draftmode` beschleunigt das Kompilieren während des Schreibens. Was er bewirkt, stellst du zuoberst in `preamble/draft.tex` ein:
+`draftmode` bietet Hilfen während des Schreibens. In der Vorlage ist damit kein Zeitgewinn messbar. Was er bewirkt, stellst du zuoberst in `preamble/draft.tex` ein:
 
 | Unterschalter | Standard | Wirkung |
 |---|---|---|
 | `draftimages` | ein | Bilder erscheinen nur als Rahmen mit Dateiname, gleich gross wie das Bild |
 | `draftoverfull` | aus | schwarzer Balken am Rand bei zu langen Zeilen |
 | `draftmark` | aus | roter Vermerk «Entwurf» mit Datum oben auf jeder Seite |
-| `draftcode` | aus | Code aus Dateien wird nicht eingelesen |
-| `draftlinks` | aus | keine anklickbaren Verweise und Lesezeichen im PDF |
+| `draftcode` | aus | Codeauszüge nur mit Beschriftung, ohne Code. Seitenumbrüche können sich verschieben |
+| `draftlinks` | aus | keine anklickbaren Verweise, keine Lesezeichen, keine PDF-Angaben wie Titel und Autor |
 | `draftmicrotype` | aus | kein Randausgleich, Zeilen- und Seitenumbrüche können sich verschieben |
 
 Steht `draftmode` auf `false`, haben die Unterschalter keine Wirkung. Mit den Standardwerten sind nur die Bilder betroffen, auch die Logos auf der Titelseite. Diagramme, die LaTeX selbst zeichnet (TikZ, pgfplots), werden weiterhin berechnet.
@@ -93,11 +93,10 @@ Diese eine Zeile stellt alles Folgende um. Du musst nichts davon einzeln anpasse
 | Zahlen mit `\num` und `\qty` | Dezimalkomma: 3,14 | Dezimalpunkt: 3.14 |
 | Anführungszeichen mit `\enquote` | «Schweizer Form» | englische Form |
 | Literatur und Zitate | deutsche Kürzel, zum Beispiel «o. D.» | englische Kürzel, zum Beispiel «n.d.» |
-| Datum mit `\today` | 22. Dezember 2026 | englische Schreibweise |
 | Reihenfolge im Vorspann | zuerst «Zusammenfassung», dann «Abstract» | zuerst «Abstract», dann «Zusammenfassung» |
 | Sprache in den PDF-Eigenschaften | de-CH | en-GB |
 
-Zwei Dinge bleiben gleich: Die Überschrift «Zusammenfassung» steht immer auf Deutsch, «Abstract» immer auf Englisch. Das MSE-Logo ist in beiden Sprachen dieselbe Datei.
+Drei Dinge bleiben gleich: Die Überschrift «Zusammenfassung» steht immer auf Deutsch, «Abstract» immer auf Englisch. Das MSE-Logo ist in beiden Sprachen dieselbe Datei. Das Datum von `\today` erscheint in beiden Sprachen in der Form 2026-12-22, auch im Vermerk des Entwurfsmodus.
 
 ### Der Befehl `\langtext`
 

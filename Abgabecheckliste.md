@@ -4,9 +4,10 @@ Stand: 22.12.2026, nicht getestet als Ablauf. Die Liste ist eine Empfehlung. Mas
 
 Geh die Punkte mit dem fertigen PDF durch, nicht nur im Quelltext.
 
-## 1 Kommentare aus
+## 1 Kommentare und Entwurfsmodus aus
 
 - [ ] In `main.tex` steht `\settoggle{showcomments}{false}`.
+- [ ] In `main.tex` steht `\settoggle{draftmode}{false}`. Im PDF stehen die Bilder statt Rahmen und oben kein Vermerk «Entwurf».
 - [ ] Danach neu kompiliert und im PDF geprüft, dass keine Kommentare, Markierungen und Symbole am Rand mehr zu sehen sind.
 - [ ] Im Quelltext gesucht, ob noch `\ToDo`, `\Fixme` oder `\Question` mit offenem Inhalt stehen. Mit dem Schalter sind sie nur unsichtbar, nicht erledigt.
 
