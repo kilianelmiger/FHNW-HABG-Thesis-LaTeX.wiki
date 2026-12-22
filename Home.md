@@ -13,6 +13,7 @@ Dieses Wiki soll der eine aktuelle Einstieg sein, damit du keine Anleitungen aus
 | Seite | Inhalt |
 |---|---|
 | [Erste Schritte](Erste-Schritte) | Was LaTeX ist, welche Dateien du anfasst, erster Probelauf, erstes eigenes Kapitel |
+| [Schalter und Sprache](Schalter-und-Sprache) | Was jeder Schalter in `main.tex` bewirkt und was die Sprachwahl alles umstellt |
 | [Installation](Installation) | TeX Live und TeXstudio unter Ubuntu, Windows und macOS |
 | [TeXstudio](TeXstudio) | Rückfrage zu latexmk, Einstellungen, Sprung zwischen PDF und Quelltext |
 | [Beispiele](Beispiele) | Themen der Beispielsammlung `beispiele.pdf` und ihre Quelldateien |

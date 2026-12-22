@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Erste Schritte](Erste-Schritte)
+- [Schalter und Sprache](Schalter-und-Sprache)
 - [Installation](Installation)
 - [TeXstudio](TeXstudio)
 - [Beispiele](Beispiele)
