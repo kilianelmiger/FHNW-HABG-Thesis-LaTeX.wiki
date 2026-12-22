@@ -4,7 +4,7 @@ Stand: 22.12.2026, getestet mit Ubuntu 26.04.1 LTS, TeX Live 2025 aus den Paketq
 
 Du brauchst zwei Dinge:
 
-- **TeX Live** mit pdfLaTeX, biber und latexmk. Das setzt aus deinen Textdateien das PDF.
+- **[TeX Live](https://tug.org/texlive/)** mit pdfLaTeX, biber und latexmk. Das setzt aus deinen Textdateien das PDF.
 - einen **Editor**. Dieses Wiki beschreibt TeXstudio.
 
 Pro Betriebssystem steht hier ein empfohlener Weg. Für die Downloads verweist die Seite auf die offiziellen Seiten, weil sich die Schritte dort mit jeder Version ändern können.
@@ -25,8 +25,6 @@ latexmk liegt bei Ubuntu im Bereich «universe». Ist er auf deinem Rechner ausg
 
 1. TeX Live für Windows installieren. Die Anleitung und das Installationsprogramm stehen auf der offiziellen Seite <https://tug.org/texlive/windows.html>.
 2. TeXstudio von <https://www.texstudio.org> installieren.
-
-**MiKTeX** ist eine Alternative, für dieses Wiki aber nicht getestet. latexmk braucht eine Installation von Perl. TeX Live bringt Perl mit, bei MiKTeX musst du Perl zusätzlich installieren. Das steht in der Installationsanleitung von latexmk auf CTAN: <https://tug.ctan.org/support/latexmk/INSTALL>.
 
 ## macOS (nicht getestet)
 
