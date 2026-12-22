@@ -44,7 +44,11 @@ Stand: 22.12.2026, getestet mit TeX Live 2025 unter Linux. Die Meldungen in den 
 ## Es kompiliert, aber etwas stimmt nicht
 
 - **latexmk startet lualatex, oder Hilfsdateien liegen neben `main.tex`:** Du bist nicht im Ordner der Vorlage. Dann liest latexmk die Datei `.latexmkrc` nicht. Wechsle in den Ordner und starte neu.
-- **Eine Änderung erscheint nicht im PDF:** Mit `latexmk -C` alle erzeugten Dateien löschen und neu kompilieren (nicht getestet). Deine Texte bleiben erhalten, das PDF wird neu erzeugt.
+- **Eine Änderung erscheint nicht im PDF:** Mit `latexmk -C` aufräumen und neu kompilieren (nicht getestet). Verkleinerte Bilder in `build/klein/` bleiben dabei liegen. Um auch sie zu entfernen, den Ordner löschen. Deine Texte bleiben erhalten, das PDF wird neu erzeugt.
 - **Ein neues Kapitel fehlt:** Es muss in `main.tex` mit `\input` eingebunden sein. `\include` funktioniert in dieser Vorlage nicht.
 - **Eine Abkürzung fehlt im Verzeichnis:** Dort steht nur, was im Text mit `\gls{...}` vorkommt.
 - **Kommentare sind im abgegebenen PDF sichtbar:** `showcomments` in `main.tex` auf `false` stellen und neu kompilieren.
+- **Ein Bild wirkt unscharf:** Steht `smallimages` auf `true`, zeigt das PDF eine verkleinerte Kopie mit einer Zielauflösung von 300 dpi. Bei starkem Zoom am Bildschirm wirkt feine Schrift im Bild dann weicher. Abhilfe: das Bild zuoberst in `tools/bilder_verkleinern.py` unter `EXCLUDE` eintragen oder ihm unter `DPI_PER_FILE` eine höhere Zielauflösung geben und neu kompilieren. Ist das Bild auch mit `smallimages` auf `false` unscharf, hat schon das Original zu wenig Pixel.
+- **latexmk meldet `smallimages: Pillow fehlt` oder `python3 nicht gefunden`:** Das PDF ist trotzdem vollständig. Es entstehen nur keine neuen Kopien, vorhandene gültige Kopien verwendet LaTeX weiter. Pillow installieren, siehe [Installation](Installation), oder `smallimages` auf `false` stellen.
+- **latexmk meldet `smallimages: ... ist ein symbolischer Link oder hat den falschen Typ`:** Das Skript bricht aus Sicherheitsgründen ab. Die Meldung sagt, ob vorher schon etwas geschrieben wurde. Den Link in `build/` von Hand entfernen und neu kompilieren. Lege in `build/` keine symbolischen Links an, LaTeX überschreibt deren Ziel.
+- **Die Bilder werden trotz `smallimages` nicht verkleinert:** Rufst du `latexmk` ausserhalb des Ordners der Vorlage auf, liest latexmk die Datei `.latexmkrc` nicht und ruft das Skript nicht auf. Im Ordner der Vorlage aufrufen, oder mit `latexmk -r Pfad/zur/Vorlage/.latexmkrc -cd Pfad/zur/Vorlage/main.tex`.

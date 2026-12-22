@@ -31,6 +31,7 @@ Du änderst nur das Wort in der letzten Klammer, also `true` oder `false`. Danac
 | `showaids` | aus | Anhang «Verwendete Hilfsmittel» | Anhang fehlt |
 | `showcomments` | ein | Kommentare wie `\ToDo{...}` sichtbar als Symbol und PDF-Notiz | Kommentare unsichtbar, der Text dazwischen rückt zusammen |
 | `draftmode` | aus | Entwurfsmodus, siehe unten | normales Dokument |
+| `smallimages` | aus | verkleinerte Kopien grosser Bilder, siehe unten | Bilder in voller Auflösung |
 
 ### Was dabei mitläuft
 
@@ -65,6 +66,24 @@ In `metadata.tex` lässt eine leere Angabe `{}` die Zeile im Impressum weg. Ein 
 Steht `draftmode` auf `false`, haben die Unterschalter keine Wirkung. Mit den Standardwerten sind nur die Bilder betroffen, auch die Logos auf der Titelseite. Diagramme, die LaTeX selbst zeichnet (TikZ, pgfplots), werden weiterhin berechnet.
 
 Für die Abgabe gehört `draftmode` auf `false`.
+
+## Grosse Bilder verkleinern
+
+pdfLaTeX bettet jedes Foto und jedes PNG in voller Auflösung ins PDF ein, auch wenn es klein auf der Seite steht. Mit `smallimages` auf `true` legt das Skript `tools/bilder_verkleinern.py` verkleinerte Kopien in `build/klein/` an, passend zur Grösse, in der das Bild gesetzt ist. Beim Einbetten ins PDF nimmt LaTeX dann die Kopie. Die Originale bleiben unverändert. An `\includegraphics` änderst du nichts.
+
+- **Voraussetzung:** Python 3 und Pillow, siehe [Installation](Installation). latexmk ruft das Skript selbst auf, aber nur, wenn du `latexmk` im Ordner der Vorlage aufrufst. Von ausserhalb: `latexmk -r Pfad/zur/Vorlage/.latexmkrc -cd Pfad/zur/Vorlage/main.tex`. Fehlen Python oder Pillow, entsteht das PDF trotzdem. Es kommen dann keine neuen Kopien dazu, vorhandene gültige Kopien verwendet LaTeX weiter. Für alle anderen Bilder nimmt es das Original.
+- **Satz unverändert:** Grösse und Lage jedes Bildes kommen immer vom Original. Seitenumbrüche sind mit `true` und `false` gleich.
+- **Nur passende Kopien:** LaTeX nimmt eine Kopie nur, wenn ihr Stempel zum Original passt. Ersetzt du ein Bild, steht sofort das neue Original im PDF, bis die neue Kopie da ist.
+- **Was verkleinert wird:** PNG und JPG mit mindestens 1.5-mal so vielen Pixeln, wie für die Zielauflösung von 300 dpi auf dem Papier nötig sind. Vergrösserst du ein Bild nachträglich, mit `\resizebox`, `\scalebox` oder mit `scale` vor `width`, kennt das Skript die Endgrösse nicht, und die Kopie hat zu wenig Pixel. Setze die Grösse direkt mit `width` oder trage das Bild in `EXCLUDE` ein.
+- **Kameradaten:** Die Kopien enthalten keine EXIF-Angaben, also auch keine GPS-Position. Steht das Original im PDF, können solche Angaben mit hineingelangen, je nach Format. Das Original steht im PDF, wenn `smallimages` auf `false` steht, wenn das Bild in den Ausnahmen steht (standardmässig die Logos in `figures/logos/`), bei `trim`, `clip`, `viewport`, `bb`, `natwidth`, `decode`, `interpolate` oder `angle` (je Verwendung), bei Formaten, die nicht verkleinert werden (Vektorgrafiken, Palettenbilder, PNG mit 16 Bit, CMYK-JPG), wenn sich eine Kopie nicht lohnt, und solange es keine Kopie mit gültigem Stempel gibt. Prüfe vor einer Veröffentlichung die Angaben in deinen Quellbildern, zum Beispiel mit `exiftool`.
+- **Einstellungen** stehen zuoberst in `tools/bilder_verkleinern.py`: Zielauflösung, Faktor, Ausnahmen und eine höhere Zielauflösung für einzelne Dateien. Eine Änderung wirkt beim nächsten `latexmk`. Die Tabelle dazu steht im README.
+- **Aufräumen:** `latexmk -C` lässt die Kopien in `build/klein/` liegen. Willst du sie entfernen, lösche den Ordner `build/klein/`.
+- **Keine symbolischen Links in `build/` anlegen:** LaTeX überschreibt deren Ziel, auch mit `smallimages` auf `false`.
+- **Nach einem Update von TeX Live** einmal mit `true` kompilieren und die Bilder im PDF ansehen.
+- **Mit `draftmode`:** Zeigt der Entwurfsmodus nur Rahmen, bleiben die Kopien liegen, wie sie sind.
+- **Gemessen** in einem Testdokument mit einem PNG von 7633 × 8912 Pixeln (273 MB) und einem Foto von 8000 × 6000 Pixeln (18 MB, dreimal verwendet): PDF 19.2 MB ohne und 1.1 MB mit `smallimages`. Ein einzelner pdfLaTeX-Durchgang war mit den Kopien schneller. Ob ein ganzer Lauf mit latexmk schneller ist, ist nicht belegt.
+
+Im Test war bei 100 % und 300 % Zoom kein Unterschied zum Original zu sehen. Bei 600 % wirkte sehr feine Schrift im Bild weicher. Für die Abgabe darf der Schalter auf `true` bleiben. Windows und macOS sind nicht getestet.
 
 ## Sprache
 

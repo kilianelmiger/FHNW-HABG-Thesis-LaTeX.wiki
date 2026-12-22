@@ -43,6 +43,24 @@ latexmk --version
 
 Zum Vergleich, getestet wurde mit pdfTeX 1.40.28 (TeX Live 2025), biber 2.21 und latexmk 4.87.
 
+## Freiwillig: Python und Pillow
+
+Nur nötig, wenn du grosse Bilder verkleinern lassen willst (Schalter `smallimages`, siehe [Schalter und Sprache](Schalter-und-Sprache)). Ohne Python und Pillow funktioniert die Vorlage genauso, es entstehen nur keine neuen verkleinerten Kopien.
+
+Unter Ubuntu ist Python 3 schon installiert. Pillow installierst du mit:
+
+```
+sudo apt install python3-pil
+```
+
+Der Befehl ist für diese Seite nicht neu ausgeführt worden. Prüfen kannst du so, es muss eine Versionsnummer erscheinen:
+
+```
+python3 -c "import PIL; print(PIL.__version__)"
+```
+
+Getestet mit Python 3.14.4 und Pillow 12.1.1. Unter Windows und macOS ist das nicht getestet. Unter Windows heisst der Befehl oft `python` oder `py` statt `python3`. Dann ruft latexmk das Skript nicht auf, und es entstehen keine neuen Kopien.
+
 ## Erster Probelauf
 
 Wechsle im Terminal in den Ordner der Vorlage und rufe `latexmk` auf:
