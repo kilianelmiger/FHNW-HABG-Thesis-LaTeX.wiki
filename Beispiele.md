@@ -2,7 +2,7 @@
 
 Stand: 22.12.2026, getestet mit Ubuntu 26.04.1 LTS, TeX Live 2025 aus den Paketquellen, latexmk 4.87 und biber 2.21. Die Beispielsammlung kompiliert dort ohne Fehler.
 
-Die Beispielsammlung `beispiele.pdf` zeigt 82 Beispiele, jedes mit Ergebnis, Quelltext und Hinweis auf das nötige Paket. Den Quelltext kopierst du in deine Arbeit und passt ihn an. Messwerte, Koordinaten und andere Daten in den Beispielen sind erfunden.
+Die Beispielsammlung `beispiele.pdf` zeigt 83 Beispiele, jedes mit Ergebnis, Quelltext und Hinweis auf das nötige Paket. Den Quelltext kopierst du in deine Arbeit und passt ihn an. Messwerte, Koordinaten und andere Daten in den Beispielen sind erfunden.
 
 Auf den ersten Seiten steht eine **Bildübersicht** mit einem kleinen Bild jedes Beispiels. Ein Klick auf das Bild führt zum Beispiel.
 
@@ -21,7 +21,7 @@ Auf den ersten Seiten steht eine **Bildübersicht** mit einem kleinen Bild jedes
 | 9 | Architektur, Bau und Geomatik | 6 | `beispiele/14_fachspezifisch.tex` |
 | 10 | Zitieren | 3 | `beispiele/06_zitieren.tex` |
 | 11 | Verweise und Verzeichnisse | 3 | `beispiele/07_verweise.tex` |
-| 12 | Arbeiten im Entwurf | 3 | `beispiele/08_entwurf.tex` |
+| 12 | Arbeiten im Entwurf | 4 | `beispiele/08_entwurf.tex` |
 | 13 | Anhang | 2 | `beispiele/09_anhang.tex` |
 
 Die Daten für Diagramme und Tabellen aus CSV-Dateien liegen in `beispiele/daten/`.
